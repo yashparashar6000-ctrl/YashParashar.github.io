@@ -76,22 +76,154 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Services</h2>
+        <p>Professional software engineering services tailored to your business needs</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row justify-content-center g-5">
+        <!-- Services Comparison Table -->
+        <div class="row mb-5" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-12">
+            <h3 class="mb-4">Service Offerings Comparison</h3>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle" style="width: 100%;">
+                <thead class="table-dark">
+                  <tr>
+                    <th scope="col" style="width: 25%;">Service</th>
+                    <th scope="col" style="width: 20%;">Technologies</th>
+                    <th scope="col" style="width: 20%;">Timeline</th>
+                    <th scope="col" style="width: 20%;">Deliverables</th>
+                    <th scope="col" style="width: 15%;">Starting Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Custom Web Development</strong><br><small class="text-muted">Full-stack web applications</small></td>
+                    <td>React, Next.js, Node.js, TypeScript, PostgreSQL</td>
+                    <td>4-12 weeks</td>
+                    <td>Source code, Documentation, CI/CD pipeline, Deployment</td>
+                    <td>$3,000+</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Backend API Development</strong><br><small class="text-muted">RESTful & GraphQL APIs</small></td>
+                    <td>Python (FastAPI), Node.js, Redis, PostgreSQL, Docker</td>
+                    <td>3-8 weeks</td>
+                    <td>API specs (OpenAPI), Tests, Docker images, Monitoring</td>
+                    <td>$2,500+</td>
+                  </tr>
+                  <tr>
+                    <td><strong>DevOps & Cloud Infrastructure</strong><br><small class="text-muted">CI/CD, Kubernetes, AWS</small></td>
+                    <td>Docker, Kubernetes, GitHub Actions, Terraform, AWS/GCP</td>
+                    <td>2-6 weeks</td>
+                    <td>IaC configs, Pipeline YAML, Monitoring dashboards, Runbooks</td>
+                    <td>$2,000+</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Data Engineering & Analytics</strong><br><small class="text-muted">Pipelines, ETL, Visualization</small></td>
+                    <td>Python, Apache Spark, Airflow, PostgreSQL, Metabase</td>
+                    <td>3-10 weeks</td>
+                    <td>Data models, Pipeline code, Dashboards, Documentation</td>
+                    <td>$2,500+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technologies & Tools List -->
+        <div class="row mb-5" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-lg-6">
+            <h3>Technologies & Tools</h3>
+            <p class="text-muted mb-3">Core technologies used across all service offerings:</p>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item px-0">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong>Frontend:</strong> React, Next.js, TypeScript, Tailwind CSS, Vite
+              </li>
+              <li class="list-group-item px-0">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong>Backend:</strong> Node.js, Python (FastAPI/Django), PostgreSQL, Redis, MongoDB
+              </li>
+              <li class="list-group-item px-0">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong>DevOps:</strong> Docker, Kubernetes, GitHub Actions, Terraform, AWS, Vercel
+              </li>
+              <li class="list-group-item px-0">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong>Testing:</strong> Jest, Vitest, Playwright, React Testing Library, Supertest
+              </li>
+              <li class="list-group-item px-0">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong>Monitoring:</strong> Prometheus, Grafana, Sentry, DataDog, ELK Stack
+              </li>
+            </ul>
+          </div>
+
+          <!-- Service Process Steps (Ordered List) -->
+          <div class="col-lg-6">
+            <h3>Custom Web Development Process</h3>
+            <p class="text-muted mb-3">Structured approach to delivering high-quality web applications:</p>
+            <ol class="list-group list-group-numbered list-group-flush">
+              <li class="list-group-item px-0">
+                <strong>Discovery & Planning</strong>
+                <ul class="mb-0 mt-2 ps-3">
+                  <li>Requirements gathering and stakeholder interviews</li>
+                  <li>Technical architecture design and technology selection</li>
+                  <li>Project timeline, milestones, and resource allocation</li>
+                </ul>
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Design & Prototyping</strong>
+                <ul class="mb-0 mt-2 ps-3">
+                  <li>UI/UX wireframes and interactive prototypes (Figma)</li>
+                  <li>Design system creation with reusable components</li>
+                  <li>Accessibility audit and responsive design validation</li>
+                </ul>
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Development & Implementation</strong>
+                <ul class="mb-0 mt-2 ps-3">
+                  <li>Frontend development with React/Next.js and TypeScript</li>
+                  <li>Backend API development with Node.js/Python and databases</li>
+                  <li>Component library development with Storybook documentation</li>
+                </ul>
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Testing & Quality Assurance</strong>
+                <ul class="mb-0 mt-2 ps-3">
+                  <li>Unit testing (Jest/Vitest) - targeting 80%+ coverage</li>
+                  <li>Integration testing for API endpoints and database operations</li>
+                  <li>End-to-end testing with Playwright across browsers</li>
+                  <li>Performance testing and accessibility compliance (WCAG 2.1)</li>
+                </ul>
+              </li>
+              <li class="list-group-item px-0">
+                <strong>Deployment & Handover</strong>
+                <ul class="mb-0 mt-2 ps-3">
+                  <li>CI/CD pipeline setup with GitHub Actions</li>
+                  <li>Production deployment to Vercel/AWS with monitoring</li>
+                  <li>Documentation handover: architecture, API specs, runbooks</li>
+                  <li>Knowledge transfer session and 30-day support period</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Service Cards with Images -->
+        <div class="row justify-content-center g-5" data-aos="fade-up" data-aos-delay="300">
 
           <div class="col-md-6" data-aos="fade-right" data-aos-delay="100">
             <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-code-slash"></i>
+              <div class="service-img mb-3">
+                <img src="assets/img/services/service-web-dev.svg" alt="Custom Web Development - Modern browser showing React/Next.js code editor with responsive design preview" class="img-fluid rounded" width="400" height="300">
               </div>
               <div class="service-content">
                 <h3>Custom Web Development</h3>
-                <p>Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Nulla quis lorem ut libero malesuada feugiat. Curabitur non nulla sit amet nisl tempus convallis. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
+                <p>Build scalable, performant web applications using modern frameworks. From MVPs to enterprise platforms, I deliver clean architecture, responsive design, and maintainable codebases.</p>
+                <a href="portfolio.html" class="service-link">
+                  <span>View Projects</span>
                   <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
@@ -100,14 +232,14 @@
 
           <div class="col-md-6" data-aos="fade-left" data-aos-delay="100">
             <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-phone-fill"></i>
+              <div class="service-img mb-3">
+                <img src="assets/img/services/service-api.svg" alt="Backend API Architecture - Microservices diagram showing client, API gateway, auth service, user service, data service, PostgreSQL database, and Redis cache layer" class="img-fluid rounded" width="400" height="300">
               </div>
               <div class="service-content">
-                <h3>Mobile App Solutions</h3>
-                <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vivamus magna justo, lacinia eget consectetur sed. Quisque velit nisi, pretium ut lacinia in, elementum id enim. Donec rutrum congue leo eget malesuada.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
+                <h3>Backend API Development</h3>
+                <p>Design and implement robust RESTful and GraphQL APIs with proper authentication, rate limiting, caching, and comprehensive documentation. Built for scale and reliability.</p>
+                <a href="portfolio.html" class="service-link">
+                  <span>View Projects</span>
                   <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
@@ -116,14 +248,14 @@
 
           <div class="col-md-6" data-aos="fade-right" data-aos-delay="200">
             <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-palette2"></i>
+              <div class="service-img mb-3">
+                <img src="assets/img/services/service-devops.svg" alt="CI/CD Pipeline Automation - Visual pipeline showing Code, Build, Test, Deploy stages with status indicators, metrics, and timing information" class="img-fluid rounded" width="400" height="300">
               </div>
               <div class="service-content">
-                <h3>UI/UX Design</h3>
-                <p>Pellentesque in ipsum id orci porta dapibus. Proin eget tortor risus. Vivamus suscipit tortor eget felis porttitor volutpat. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
+                <h3>DevOps & Cloud Infrastructure</h3>
+                <p>Automate deployment pipelines, configure cloud infrastructure as code, and implement monitoring solutions. Reduce deployment time from hours to minutes with zero-downtime releases.</p>
+                <a href="portfolio.html" class="service-link">
+                  <span>View Projects</span>
                   <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
@@ -132,14 +264,14 @@
 
           <div class="col-md-6" data-aos="fade-left" data-aos-delay="200">
             <div class="service-item">
-              <div class="service-icon">
-                <i class="bi bi-bar-chart-line"></i>
+              <div class="service-img mb-3">
+                <img src="assets/img/portfolio/matlab-lw4-filter.svg" alt="Data Engineering & Analytics - Digital filter frequency response showing signal processing capabilities for data pipeline filtering and transformation" class="img-fluid rounded" width="400" height="300">
               </div>
               <div class="service-content">
-                <h3>Digital Marketing</h3>
-                <p>Donec rutrum congue leo eget malesuada. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar a. Nulla porttitor accumsan tincidunt. Curabitur aliquet quam id dui posuere blandit.</p>
-                <a href="" class="service-link">
-                  <span>Learn More</span>
+                <h3>Data Engineering & Analytics</h3>
+                <p>Build data pipelines, ETL processes, and analytical dashboards. Expertise in signal processing, real-time stream processing, and transforming raw data into actionable insights.</p>
+                <a href="portfolio.html" class="service-link">
+                  <span>View Projects</span>
                   <i class="bi bi-arrow-right"></i>
                 </a>
               </div>
