@@ -1094,3 +1094,55 @@ main p a:hover {
   display: flex;
   align-items: flex-end;
 }
+
+/*==============================================================
+# LW12 - Interactive skill module
+==============================================================*/
+.progress-module .pm-status-select {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.45rem 2rem 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background-color: #0f1a20;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232dd4bf' stroke-width='2' d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 12px;
+  color: var(--text-body);
+  font-size: 0.88rem;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.progress-module .pm-status-select:hover,
+.progress-module .pm-status-select:focus {
+  border-color: var(--card-color);
+  outline: none;
+}
+
+.progress-module .pm-status-select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+}
+
+.progress-module .pm-status-select option {
+  background: #0f1a20;
+  color: #e7f2f7;
+}
+
+.progress-module .pm-empty {
+  margin: 0;
+  padding: 1.25rem 0.75rem;
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
+.progress-module .pm-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}

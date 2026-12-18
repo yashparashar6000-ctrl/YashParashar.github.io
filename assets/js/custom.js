@@ -1,6 +1,7 @@
 /**
  * custom.js - Yash Parashar CV site
  * LW11: contact form (data handling, validation, phone formatting, clearing)
+ * LW12: interactive skill progress module (board, XP, level, rank, stats, Local Storage)
  */
 (function () {
   "use strict";
@@ -202,5 +203,241 @@
     updateSubmitState();
   }
 
-  document.addEventListener("DOMContentLoaded", initContactForm);
+  /*--------------------------------------------------------------
+  # LW12 - Skill progress module
+  --------------------------------------------------------------*/
+
+  const STATUSES = ["Planned", "In Progress", "Completed"];
+  const STORAGE_KEY = "yp-cv-skill-statuses";
+
+  // Same 8 skills as in LW10 (20-80 XP each, 385 XP in total)
+  const INITIAL_SKILLS = [
+    { id: "docker", name: "Docker", status: "Planned", xp: 35 },
+    { id: "typescript", name: "TypeScript", status: "Planned", xp: 55 },
+    { id: "react", name: "React", status: "In Progress", xp: 70 },
+    { id: "nodejs", name: "Node.js", status: "In Progress", xp: 50 },
+    { id: "sql", name: "SQL & PostgreSQL", status: "In Progress", xp: 45 },
+    { id: "html-css", name: "HTML & CSS", status: "Completed", xp: 40 },
+    { id: "javascript", name: "JavaScript", status: "Completed", xp: 60 },
+    { id: "git", name: "Git & GitHub", status: "Completed", xp: 30 }
+  ];
+
+  // Level and rank table: a level starts at minXp
+  const LEVELS = [
+    { level: 1, rank: "Beginner", minXp: 0 },
+    { level: 2, rank: "Trainee", minXp: 50 },
+    { level: 3, rank: "Specialist", minXp: 150 },
+    { level: 4, rank: "Professional", minXp: 300 }
+  ];
+
+  // Board column for each status
+  const COLUMNS = {
+    "Planned": { list: "pm-col-planned", count: "pm-count-planned", css: "status-planned" },
+    "In Progress": { list: "pm-col-progress", count: "pm-count-progress", css: "status-progress" },
+    "Completed": { list: "pm-col-completed", count: "pm-count-completed", css: "status-completed" }
+  };
+
+  let skills = [];
+
+  /* ---------- Local Storage ---------- */
+
+  // Saved data are only the statuses: { skillId: "Completed", ... }
+  function saveSkills() {
+    const statuses = {};
+    skills.forEach(function (s) { statuses[s.id] = s.status; });
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
+    } catch (e) {
+      console.warn("Could not save skill progress:", e);
+    }
+  }
+
+  // Start from the initial skills; apply saved statuses when there are any
+  function loadSkills() {
+    const list = INITIAL_SKILLS.map(function (s) { return Object.assign({}, s); });
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    } catch (e) {
+      saved = null; // unreadable data: fall back to the initial states
+    }
+    if (saved && typeof saved === "object") {
+      list.forEach(function (s) {
+        if (STATUSES.includes(saved[s.id])) s.status = saved[s.id];
+      });
+    }
+    return list;
+  }
+
+  /* ---------- Calculations ---------- */
+
+  // Only completed skills count towards XP
+  function calculateTotalXp(list) {
+    return list
+      .filter(function (s) { return s.status === "Completed"; })
+      .reduce(function (sum, s) { return sum + s.xp; }, 0);
+  }
+
+  function getLevelInfo(xp) {
+    let current = LEVELS[0];
+    LEVELS.forEach(function (l) { if (xp >= l.minXp) current = l; });
+    const next = LEVELS.find(function (l) { return l.level === current.level + 1; }) || null;
+
+    // Progress from the start of this level to the next level; full bar at the top level
+    const percent = next
+      ? Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100)
+      : 100;
+
+    return {
+      level: current.level,
+      rank: current.rank,
+      next: next,
+      percent: percent,
+      xpToNext: next ? next.minXp - xp : 0
+    };
+  }
+
+  function calculateStats(list) {
+    const total = list.length;
+    const completed = list.filter(function (s) { return s.status === "Completed"; }).length;
+    const percent = total ? Math.round((completed / total) * 1000) / 10 : 0; // one decimal
+    return { total: total, completed: completed, percent: percent };
+  }
+
+  /* ---------- Rendering ---------- */
+
+  function createSkillCard(skill) {
+    const card = document.createElement("article");
+    card.className = "pm-card " + COLUMNS[skill.status].css;
+    card.dataset.id = skill.id;
+
+    const name = document.createElement("h4");
+    name.className = "pm-card-name";
+    name.textContent = skill.name;
+
+    const meta = document.createElement("div");
+    meta.className = "pm-card-meta";
+
+    const badge = document.createElement("span");
+    badge.className = "pm-badge";
+    badge.textContent = skill.status;
+
+    const xp = document.createElement("span");
+    xp.className = "pm-xp";
+    xp.textContent = skill.xp + " XP";
+
+    meta.append(badge, xp);
+
+    // Status picker: any of the three statuses
+    const select = document.createElement("select");
+    select.className = "pm-status-select";
+    select.setAttribute("aria-label", "Status of " + skill.name);
+    STATUSES.forEach(function (status) {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      option.selected = status === skill.status;
+      select.appendChild(option);
+    });
+    select.addEventListener("change", function () {
+      changeSkillStatus(skill.id, select.value);
+    });
+
+    card.append(name, meta, select);
+    return card;
+  }
+
+  function renderBoard() {
+    STATUSES.forEach(function (status) {
+      const column = document.getElementById(COLUMNS[status].list);
+      const inColumn = skills.filter(function (s) { return s.status === status; });
+
+      column.replaceChildren();
+      inColumn.forEach(function (s) { column.appendChild(createSkillCard(s)); });
+
+      if (inColumn.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "pm-empty";
+        empty.textContent = "No skills here yet.";
+        column.appendChild(empty);
+      }
+
+      document.getElementById(COLUMNS[status].count).textContent = inColumn.length;
+    });
+  }
+
+  function updateLevelPanel(xp, info) {
+    document.getElementById("pm-total-xp").textContent = xp;
+    document.getElementById("pm-level").textContent = info.level;
+    document.getElementById("pm-rank").textContent = info.rank;
+
+    document.querySelectorAll(".pm-rank-step").forEach(function (step) {
+      step.classList.toggle("is-current", Number(step.dataset.level) === info.level);
+    });
+  }
+
+  function updateProgressBar(info) {
+    const bar = document.getElementById("pm-xp-bar");
+    document.getElementById("pm-xp-fill").style.width = info.percent + "%";
+    bar.setAttribute("aria-valuenow", info.percent);
+
+    if (info.next) {
+      document.getElementById("pm-xp-progress").textContent = info.percent + "% to Level " + info.next.level;
+      document.getElementById("pm-xp-remaining").textContent = info.xpToNext + " XP to go";
+    } else {
+      document.getElementById("pm-xp-progress").textContent = "100% - maximum level reached";
+      document.getElementById("pm-xp-remaining").textContent = "Professional";
+    }
+  }
+
+  function updateStats(stats) {
+    document.getElementById("pm-stat-total").textContent = stats.total;
+    document.getElementById("pm-stat-completed").textContent = stats.completed;
+    document.getElementById("pm-stat-percent").textContent = stats.percent + "%";
+  }
+
+  // Recalculate and redraw everything that depends on the skill statuses
+  function updateModule() {
+    const xp = calculateTotalXp(skills);
+    const info = getLevelInfo(xp);
+
+    renderBoard();
+    updateLevelPanel(xp, info);
+    updateProgressBar(info);
+    updateStats(calculateStats(skills));
+  }
+
+  function changeSkillStatus(id, newStatus) {
+    const skill = skills.find(function (s) { return s.id === id; });
+    if (!skill || !STATUSES.includes(newStatus) || skill.status === newStatus) return;
+
+    skill.status = newStatus;
+    saveSkills();
+    updateModule();
+
+    // Keep keyboard focus on the moved card's status picker
+    const moved = document.querySelector('.pm-card[data-id="' + id + '"] .pm-status-select');
+    if (moved) moved.focus();
+  }
+
+  function initSkillModule() {
+    if (!document.getElementById("pm-col-planned")) return; // only on progress.html
+
+    skills = loadSkills();
+    updateModule();
+
+    const resetBtn = document.getElementById("pm-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* storage unavailable */ }
+        skills = loadSkills();
+        updateModule();
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initContactForm();
+    initSkillModule();
+  });
 })();
