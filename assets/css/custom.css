@@ -529,3 +529,387 @@ main p a:hover {
 .services .services-table tbody td strong {
   color: #f4fbfd;
 }
+
+/*==============================================================
+# LW10 - Skill progress module
+==============================================================*/
+.progress-module .pm-panel {
+  background: var(--surface-color);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  padding: 1.75rem;
+}
+
+/* Overview row: level panel + statistics side by side (Grid) */
+.progress-module .pm-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Level / rank / XP */
+.progress-module .pm-level {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.progress-module .pm-level-badge {
+  flex: 0 0 auto;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 30%, #5eead4, var(--accent-strong));
+  color: var(--contrast-color);
+  box-shadow: 0 0 0 6px rgba(45, 212, 191, 0.15), 0 10px 30px rgba(45, 212, 191, 0.3);
+}
+
+.progress-module .pm-level-label {
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.progress-module .pm-level-value {
+  font-family: var(--heading-font);
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.progress-module .pm-level-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.progress-module .pm-rank {
+  display: inline-block;
+  font-family: var(--heading-font);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f4fbfd;
+}
+
+.progress-module .pm-xp-total {
+  margin: 0.25rem 0 1rem;
+  color: var(--text-dim);
+}
+
+.progress-module .pm-xp-total span {
+  font-family: var(--mono-font);
+  color: var(--accent-color);
+  font-size: 1.15rem;
+}
+
+/* XP progress bar: filled vs remaining clearly different */
+.progress-module .pm-xp-bar {
+  height: 16px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(135deg, rgba(148, 197, 214, 0.10) 0 6px, rgba(148, 197, 214, 0.04) 6px 12px);
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+}
+
+.progress-module .pm-xp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #14b8a6, #38bdf8);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  transition: width 0.6s ease;
+}
+
+.progress-module .pm-xp-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
+/* Statistics */
+.progress-module .pm-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.progress-module .pm-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 0.5rem;
+  border-radius: 14px;
+  background: rgba(148, 197, 214, 0.06);
+  border: 1px solid var(--card-border);
+}
+
+.progress-module .pm-stat-value {
+  font-family: var(--heading-font);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  line-height: 1.1;
+}
+
+.progress-module .pm-stat-label {
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+/* Level & rank reference strip */
+.progress-module .pm-ranks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.progress-module .pm-rank-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(20, 31, 38, 0.6);
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.progress-module .pm-rank-step strong {
+  color: #f4fbfd;
+  font-family: var(--heading-font);
+}
+
+.progress-module .pm-rank-step small {
+  font-family: var(--mono-font);
+}
+
+.progress-module .pm-rank-step.is-current {
+  border-color: var(--accent-color);
+  background: var(--accent-soft);
+  color: #99f6e4;
+}
+
+/* Kanban board: three columns (Grid), cards stacked (Flexbox) */
+.progress-module .pm-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.progress-module .pm-column {
+  --col-color: #94a3b8;
+  background: rgba(20, 31, 38, 0.85);
+  border: 1px solid var(--card-border);
+  border-top: 4px solid var(--col-color);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: var(--card-shadow);
+}
+
+.progress-module .pm-column[data-status="In Progress"] { --col-color: #fbbf24; }
+.progress-module .pm-column[data-status="Completed"] { --col-color: #2dd4bf; }
+
+.progress-module .pm-column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.progress-module .pm-column-head h3 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.progress-module .pm-count {
+  min-width: 2rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  text-align: center;
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  background: color-mix(in srgb, var(--col-color), transparent 80%);
+  color: var(--col-color);
+}
+
+.progress-module .pm-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 80px;
+}
+
+.progress-module .pm-card {
+  --card-color: #94a3b8;
+  background: #1a2730;
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--card-color);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.progress-module .pm-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.progress-module .pm-card.status-progress { --card-color: #fbbf24; }
+.progress-module .pm-card.status-completed { --card-color: #2dd4bf; }
+
+.progress-module .pm-card-name {
+  font-size: 1.05rem;
+  margin: 0 0 0.6rem;
+}
+
+.progress-module .pm-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.progress-module .pm-badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--card-color), transparent 82%);
+  color: var(--card-color);
+}
+
+.progress-module .pm-xp {
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  color: #f4fbfd;
+}
+
+@media (max-width: 991.98px) {
+  .progress-module .pm-overview,
+  .progress-module .pm-board {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-module .pm-ranks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .progress-module .pm-level {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .progress-module .pm-level-info {
+    width: 100%;
+  }
+}
+
+/*==============================================================
+# LW10 complementary - animated gradient (Services) and shapes (About)
+==============================================================*/
+.services.section {
+  background: linear-gradient(120deg, #0b1419, #0d2b30, #13213f, #1a1433, #0b1419);
+  background-size: 300% 300%;
+  animation: services-gradient 16s ease-in-out infinite;
+}
+
+@keyframes services-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.about .about-shapes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.25rem;
+  margin-top: 2rem;
+  min-height: 90px;
+}
+
+.about .shape {
+  display: block;
+  flex: 0 0 auto;
+}
+
+/* Circle - floating */
+.about .shape-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #99f6e4, #14b8a6);
+  box-shadow: 0 8px 20px rgba(45, 212, 191, 0.35);
+  animation: shape-float 3.2s ease-in-out infinite;
+}
+
+/* Triangle (border trick) - rotating */
+.about .shape-triangle {
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 52px solid #38bdf8;
+  filter: drop-shadow(0 6px 14px rgba(56, 189, 248, 0.4));
+  animation: shape-spin 6s linear infinite;
+  transform-origin: 50% 66%;
+}
+
+/* Square - scaling (pulsing) */
+.about .shape-square {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #a78bfa, #6366f1);
+  box-shadow: 0 8px 20px rgba(129, 140, 248, 0.35);
+  animation: shape-pulse 2.4s ease-in-out infinite;
+}
+
+/* Ring - floating with a delay */
+.about .shape-ring {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 6px solid #fbbf24;
+  animation: shape-float 3.2s ease-in-out 1.6s infinite;
+}
+
+@keyframes shape-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes shape-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shape-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.3) rotate(45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services.section,
+  .about .shape {
+    animation: none;
+  }
+}
