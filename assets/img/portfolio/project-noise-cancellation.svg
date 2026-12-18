@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="t">
+  <title id="t">Adaptive noise cancellation: noisy signal, LMS adaptive filter, clean signal</title>
+  <rect width="600" height="400" fill="#0f1a20"/>
+  <text x="300" y="44" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#e7f2f7">Adaptive Noise Cancellation (LMS)</text>
+  <!-- noisy input -->
+  <rect x="30" y="76" width="540" height="96" rx="12" fill="#14232b" stroke="#2a3d47"/>
+  <text x="46" y="98" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#f87171">Input: speech + noise</text>
+  <polyline fill="none" stroke="#f87171" stroke-width="1.8" stroke-linejoin="round"
+    points="46,130 58,118 66,142 76,112 86,150 96,120 104,146 116,108 126,152 134,124 146,140 154,110 166,150 176,118 186,146 194,114 206,148 216,122 224,140 236,108 246,152 256,120 264,144 276,112 286,150 296,126 304,138 316,110 326,150 336,118 344,144 356,114 366,148 376,124 384,140 396,108 406,152 416,120 424,144 436,112 446,150 456,126 464,138 476,110 486,150 496,118 504,144 516,114 526,148 538,122 554,132"/>
+  <!-- filter block -->
+  <g>
+    <path d="M300 178 v20" stroke="#7f95a3" stroke-width="2"/><path d="M293 194 l7 10 7 -10 z" fill="#7f95a3"/>
+    <rect x="190" y="208" width="220" height="64" rx="12" fill="#13213f" stroke="#38bdf8" stroke-width="2"/>
+    <text x="300" y="234" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#e7f2f7">LMS adaptive filter</text>
+    <text x="300" y="254" text-anchor="middle" font-family="Consolas, monospace" font-size="11" fill="#7dd3fc">w(n+1) = w(n) + &#956;&#183;e(n)&#183;x(n)</text>
+    <text x="430" y="230" font-family="Consolas, monospace" font-size="10" fill="#7f95a3">&#956; = 0.01</text>
+    <text x="430" y="246" font-family="Consolas, monospace" font-size="10" fill="#7f95a3">32 taps</text>
+    <path d="M300 278 v20" stroke="#7f95a3" stroke-width="2"/><path d="M293 294 l7 10 7 -10 z" fill="#7f95a3"/>
+  </g>
+  <!-- clean output -->
+  <rect x="30" y="308" width="540" height="72" rx="12" fill="#14232b" stroke="#2a3d47"/>
+  <text x="46" y="328" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#2dd4bf">Output: cleaned speech  (SNR +18 dB)</text>
+  <path fill="none" stroke="#2dd4bf" stroke-width="2.5"
+    d="M46 356 C 76 336, 106 336, 136 356 S 196 376, 226 356 S 286 336, 316 356 S 376 376, 406 356 S 466 336, 496 356 S 540 370, 554 356"/>
+</svg>
