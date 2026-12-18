@@ -110,7 +110,7 @@
   </g>
   
   <!-- Title -->
-  <text x="300" y="20" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">LW 3: Signal Generation & Analysis</text>
+  <text x="300" y="20" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1f2937" text-anchor="middle">LW 3: Signal Generation &amp; Analysis</text>
   <text x="300" y="375" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">Time (seconds) →</text>
   <text x="20" y="220" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle" transform="rotate(-90, 20, 220)">Amplitude →</text>
   

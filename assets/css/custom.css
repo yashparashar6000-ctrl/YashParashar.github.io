@@ -1,0 +1,531 @@
+/*--------------------------------------------------------------
+# custom.css - personal styles for Yash Parashar's CV site (LW9)
+# Loaded after main.css, so every rule here overrides the template.
+--------------------------------------------------------------*/
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap");
+
+/*--------------------------------------------------------------
+# 0. Colour & font variables
+--------------------------------------------------------------*/
+:root {
+  --default-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --heading-font: "Space Grotesk", "Inter", sans-serif;
+  --nav-font: "Space Grotesk", "Inter", sans-serif;
+  --mono-font: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Teal accent instead of the template blue. Dark text sits on it (about 10:1 contrast). */
+  --accent-color: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --contrast-color: #06201d;
+  --nav-hover-color: #2dd4bf;
+  --nav-dropdown-hover-color: #2dd4bf;
+
+  --text-body: #d5e1e8;
+  --text-dim: #9fb3c1;
+  --card-border: rgba(148, 197, 214, 0.16);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/*--------------------------------------------------------------
+# 1. Typography (LW9 task 2)
+--------------------------------------------------------------*/
+body {
+  font-family: var(--default-font);
+  color: var(--text-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: #f4fbfd;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.1; }
+h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); font-weight: 700; line-height: 1.15; }
+h3 { font-size: 1.6rem; font-weight: 600; }
+h4 { font-size: 1.25rem; font-weight: 600; color: #e6f6f8; }
+h5 {
+  font-family: var(--mono-font);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--accent-color);
+}
+h6 { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* Section titles: bold, left-accented with a teal gradient bar */
+.section-title h2 {
+  font-size: clamp(2.2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.section-title h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent-color), #38bdf8);
+}
+
+.hero .hero-content h1 .highlight {
+  color: var(--accent-color);
+}
+
+p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+
+.section-title p,
+.hero .hero-content p {
+  color: var(--text-dim);
+}
+
+/* Bootstrap's grey is dark-on-dark here: lift it to a readable tone */
+.text-muted {
+  color: var(--text-dim) !important;
+}
+
+/*--------------------------------------------------------------
+# 2. Buttons and links (LW9 task 3)
+--------------------------------------------------------------*/
+.btn,
+.hero .hero-actions .btn,
+.portfolio .btn-primary,
+.about .intro-content .cta-group .btn-ghost {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  padding: 12px 26px;
+  border-radius: 10px;
+  border: 2px solid var(--accent-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-primary,
+.hero .hero-actions .btn.btn-primary,
+.portfolio .btn-primary {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--contrast-color);
+  box-shadow: 0 6px 18px rgba(45, 212, 191, 0.25);
+}
+
+.btn-primary:hover,
+.hero .hero-actions .btn.btn-primary:hover,
+.portfolio .btn-primary:hover {
+  background: #5eead4;
+  border-color: #5eead4;
+  color: var(--contrast-color);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(45, 212, 191, 0.4);
+}
+
+.btn-outline,
+.hero .hero-actions .btn.btn-outline,
+.about .intro-content .cta-group .btn-ghost {
+  background: transparent;
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.btn-outline:hover,
+.hero .hero-actions .btn.btn-outline:hover,
+.about .intro-content .cta-group .btn-ghost:hover {
+  background: var(--accent-soft);
+  color: #5eead4;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* :active selectors repeat the :hover ones so they win while the button is pressed */
+.btn.btn:active,
+.btn-primary.btn-primary:active,
+.hero .hero-actions .btn.btn-primary:active,
+.hero .hero-actions .btn.btn-outline:active,
+.portfolio .btn-primary.btn-primary:active,
+.about .intro-content .cta-group .btn-ghost.btn-ghost:active {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--contrast-color);
+  transform: translateY(1px) scale(0.97);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 3px;
+}
+
+/* Links */
+a {
+  color: var(--accent-color);
+}
+
+a:hover {
+  color: #99f6e4;
+}
+
+.services .service-link,
+.about .intro-content .cta-group .link-underline,
+main p a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: rgba(45, 212, 191, 0.4);
+}
+
+.services .service-link:hover,
+.about .intro-content .cta-group .link-underline:hover,
+main p a:hover {
+  color: #99f6e4;
+  text-decoration-color: #99f6e4;
+}
+
+/*--------------------------------------------------------------
+# 3. Spacing and content blocks (LW9 task 4)
+--------------------------------------------------------------*/
+
+/* About */
+.about.section {
+  padding: 90px 0 70px;
+}
+
+.about .intro-content {
+  padding: 2.5rem;
+  background: var(--surface-color);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+
+.about .intro-content .headline {
+  margin-bottom: 1.25rem;
+}
+
+.about .profile-figure .profile-photo {
+  padding: 14px;
+  background: var(--surface-color);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: var(--card-shadow);
+}
+
+.skills .skill-box {
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Resume */
+.resume.section {
+  padding: 90px 0 60px;
+}
+
+.resume .resume-item {
+  padding: 2rem 2rem 0.5rem;
+  margin-bottom: 2rem;
+  background: var(--surface-color);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+
+.resume .resume-item .resume-content {
+  padding-left: 1.75rem;
+  margin-left: 0.5rem;
+}
+
+.resume .resume-item article {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px dashed var(--card-border);
+}
+
+.resume .resume-item article:last-child {
+  border-bottom: 0;
+}
+
+.resume .resume-item article::before {
+  left: -2.35rem;
+}
+
+/* Portfolio */
+.portfolio.section {
+  padding: 90px 0 70px;
+}
+
+.portfolio .portfolio-filters {
+  margin-bottom: 2.5rem;
+}
+
+.portfolio .portfolio-card {
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+
+.portfolio .portfolio-card:hover {
+  border-color: rgba(45, 212, 191, 0.5);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.portfolio .portfolio-card .portfolio-info {
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-tags span {
+  border-radius: 6px;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: var(--accent-soft);
+  color: #99f6e4;
+}
+
+/* Services cards: same block look */
+.services .service-item {
+  gap: 1.25rem;
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+}
+
+/*--------------------------------------------------------------
+# 4. Selected components (LW9 task 5)
+--------------------------------------------------------------*/
+
+/* Component A: navigation bar - frosted glass bar with pill-shaped active link */
+.header {
+  background: rgba(10, 18, 24, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(45, 212, 191, 0.25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 1200px) {
+  .navmenu>ul>li {
+    padding: 12px 8px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+
+  .navmenu>ul>li>a:before {
+    display: none;
+  }
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+  }
+}
+
+/* Component B: back-to-top button - rounded square with gradient and ring */
+.scroll-top {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent-color), #38bdf8);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 22px rgba(45, 212, 191, 0.35);
+}
+
+.scroll-top:hover {
+  background: linear-gradient(135deg, #5eead4, #7dd3fc);
+}
+
+.scroll-top i {
+  color: var(--contrast-color);
+}
+
+/* Component C: skill progress bars - taller, striped gradient fill */
+.skills .skill-box .progress,
+.resume .skill-item .progress {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(148, 197, 214, 0.12);
+  border: 1px solid var(--card-border);
+}
+
+.skills .skill-box .progress .progress-bar,
+.resume .skill-item .progress .progress-bar {
+  border-radius: 6px;
+  background: linear-gradient(90deg, #14b8a6, #38bdf8);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0 8px, transparent 8px 16px),
+    linear-gradient(90deg, #14b8a6, #38bdf8);
+}
+
+/* Keep contrast where the template used --contrast-color on dark surfaces */
+.contact .info-box h3,
+.contact .info-box a {
+  color: var(--heading-color);
+}
+
+.contact .contact-form .btn {
+  color: var(--contrast-color);
+  background: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# 5. Lists from LW8 (complementary task 1)
+--------------------------------------------------------------*/
+
+/* Unordered list: custom chevron markers drawn with ::before */
+.services .tech-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.services .tech-list > li {
+  position: relative;
+  padding: 0.85rem 0 0.85rem 2.25rem !important; /* beats Bootstrap px-0 */
+  background: transparent;
+  color: var(--text-body);
+  border-color: var(--card-border);
+}
+
+.services .tech-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 1.2rem;
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid var(--accent-color);
+  border-right: 3px solid var(--accent-color);
+  transform: rotate(45deg);
+}
+
+.services .tech-list > li strong {
+  color: var(--accent-color);
+}
+
+/* Ordered list: own CSS counter shown as a numbered badge */
+.services .process-list {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: stage;
+}
+
+.services .process-list > li {
+  position: relative;
+  counter-increment: stage;
+  padding: 0.9rem 0 0.9rem 3.25rem !important; /* beats Bootstrap px-0 */
+  background: transparent;
+  color: var(--text-body);
+  border-color: var(--card-border);
+}
+
+.services .process-list > li::before {
+  content: counter(stage, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.8rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  font-family: var(--mono-font);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.services .process-list > li > strong {
+  color: #f4fbfd;
+}
+
+/* Nested list: lighter, smaller, dash markers and a side rule */
+.services .process-list ul {
+  list-style: none;
+  margin-top: 0.6rem;
+  padding: 0.25rem 0 0.25rem 1rem !important;
+  border-left: 2px dashed rgba(56, 189, 248, 0.45);
+}
+
+.services .process-list ul > li {
+  position: relative;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  font-size: 0.92rem;
+  color: var(--text-dim);
+}
+
+.services .process-list ul > li::before {
+  content: "\2013";
+  position: absolute;
+  left: 0;
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+/*--------------------------------------------------------------
+# 6. Table from LW8 (complementary task 2)
+--------------------------------------------------------------*/
+.services .services-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.services .services-table > :not(caption) > * > * {
+  padding: 14px 18px;
+  text-align: center;
+  vertical-align: middle;
+  border-color: var(--card-border);
+  box-shadow: none;
+}
+
+.services .services-table thead th {
+  background: linear-gradient(135deg, var(--accent-color), #38bdf8);
+  color: var(--contrast-color);
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-color: transparent;
+}
+
+.services .services-table tbody td {
+  background: var(--surface-color);
+  color: var(--text-body);
+}
+
+/* Zebra rows */
+.services .services-table tbody tr:nth-child(even) td {
+  background: #1b2a33;
+}
+
+/* Hover highlight */
+.services .services-table tbody tr:hover td {
+  background: rgba(45, 212, 191, 0.14);
+  color: #ffffff;
+}
+
+.services .services-table tbody td strong {
+  color: #f4fbfd;
+}
