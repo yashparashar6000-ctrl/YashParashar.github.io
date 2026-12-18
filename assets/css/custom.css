@@ -913,3 +913,184 @@ main p a:hover {
     animation: none;
   }
 }
+
+/*==============================================================
+# LW11 - Contact form
+==============================================================*/
+.contact .contact-form .form-label {
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.contact .contact-form .form-control {
+  background-color: rgba(11, 20, 25, 0.55);
+  border: 1px solid rgba(148, 197, 214, 0.22);
+  color: #f4fbfd;
+}
+
+.contact .contact-form .form-control:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18);
+  background-color: rgba(11, 20, 25, 0.75);
+  color: #f4fbfd;
+}
+
+/* Validation states (red outline + message under the field) */
+.contact .contact-form .form-control.is-invalid {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+  background-image: none;
+  padding-right: 1.25rem;
+}
+
+.contact .contact-form .form-control.is-valid {
+  border-color: rgba(45, 212, 191, 0.7);
+  background-image: none;
+  padding-right: 1.25rem;
+}
+
+.contact .contact-form .field-error {
+  min-height: 1.25rem;
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: #fca5a5;
+}
+
+.contact .rating-group {
+  padding: 1.25rem 1.25rem 0.25rem;
+  border: 1px dashed rgba(148, 197, 214, 0.25);
+  border-radius: 14px;
+}
+
+.contact .rating-group legend {
+  float: none;
+  width: auto;
+  padding: 0 0.5rem;
+  margin-bottom: 0.25rem;
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+/* Hide number spinners so the 1-10 fields look like the other inputs */
+.contact .rating-group input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.contact .rating-group input[type="number"]::-webkit-outer-spin-button,
+.contact .rating-group input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.contact .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.contact .contact-form .btn {
+  border-radius: 10px;
+  padding: 0.8rem 1.75rem;
+}
+
+.contact .contact-form #clearBtn {
+  background: transparent;
+  color: var(--accent-color);
+  border: 2px solid var(--accent-color);
+}
+
+.contact .contact-form #clearBtn:hover {
+  background: var(--accent-soft);
+  color: #99f6e4;
+}
+
+.contact .contact-form .btn:disabled {
+  opacity: 1;
+  background: #24343d;
+  border-color: #24343d;
+  color: #7f95a3;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+/* Submitted data below the form */
+.contact .form-result {
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--accent-color);
+  background: rgba(11, 20, 25, 0.55);
+}
+
+.contact .form-result h4 {
+  margin-bottom: 1rem;
+}
+
+.contact .form-result-data p {
+  margin: 0 0 0.35rem;
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+.contact .form-result-data strong {
+  color: #f4fbfd;
+}
+
+.contact .form-average {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--card-border);
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.contact .form-average.avg-low { color: #f87171; }
+.contact .form-average.avg-mid { color: #fbbf24; }
+.contact .form-average.avg-high { color: #2dd4bf; }
+
+/* Keep the enabled Submit button filled on hover (template hover would make it transparent) */
+.contact .contact-form #submitBtn:not(:disabled):hover {
+  background: #5eead4;
+  border-color: #5eead4;
+  color: var(--contrast-color);
+}
+
+/* Contact info: these used --contrast-color on a dark surface, which is now dark (see section 0) */
+.contact .info-item .icon-box {
+  border: 1px solid var(--card-border);
+}
+
+.contact .info-item .icon-box i {
+  color: var(--accent-color);
+}
+
+.contact .info-item:hover .icon-box i {
+  color: var(--contrast-color);
+}
+
+.contact .info-item .content h4 {
+  color: var(--heading-color);
+}
+
+/* Line up the three rating inputs even when one label wraps */
+.contact .rating-group .form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact .rating-group .form-label {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: flex-end;
+}
