@@ -1146,3 +1146,16 @@ main p a:hover {
   justify-content: center;
   margin-top: 2rem;
 }
+
+/* Real MATLAB exports (LW8): same 3:2 frame for every graph, white like a MATLAB figure */
+.portfolio .portfolio-card .portfolio-img.matlab-plot {
+  background: #ffffff;
+}
+
+.portfolio .portfolio-card .portfolio-img.matlab-plot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  padding: 10px;
+}

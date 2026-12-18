@@ -78,7 +78,7 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Portfolio</h2>
-        <p>MATLAB Laboratory Works (LW 3-4) - Signal Processing & Digital Filter Design Projects</p>
+        <p>Graphs from my MATLAB Laboratory Works (LW 3-4), plus software projects</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -86,80 +86,95 @@
         <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
           <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
             <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-signal">Signal Processing</li>
-            <li data-filter=".filter-frequency">Frequency Analysis</li>
-            <li data-filter=".filter-filter">Filter Design</li>
+            <li data-filter=".filter-signal">Signal Graphs</li>
+            <li data-filter=".filter-surface">3D Surfaces</li>
+            <li data-filter=".filter-projects">Projects</li>
           </ul><!-- End Portfolio Filters -->
 
           <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
-            <!-- LW 3: Signal Generation & Analysis -->
+            <!-- LW 3: Signal Thresholds -->
             <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-signal">
               <div class="portfolio-card">
-                <div class="portfolio-img">
-                  <img src="assets/img/portfolio/matlab-lw3-signal.svg" alt="MATLAB LW3: Signal Generation and Analysis - Time-domain visualization of synthesized sine wave with additive noise, 1000 Hz sampling rate, 4-second duration" class="img-fluid" width="600" height="400">
+                <div class="portfolio-img matlab-plot">
+                  <img src="assets/img/portfolio/matlab-lw3-signals.png" alt="MATLAB LW3 complementary task: left, a noisy original signal (solid) and the filtered signal (dashed) with thresholds U1 = 0.5 and U2 = -0.5; right, a stem plot of the samples above U1 with the maximum voltage marked in green" class="img-fluid" width="988" height="713">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/matlab-lw3-signal.svg" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/matlab-lw3-signals.png" class="glightbox portfolio-lightbox" aria-label="Enlarge graph"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>LW 3: Signal Generation & Analysis</h4>
-                  <p>Time-Domain Signal Processing</p>
+                  <h4>LW 3: Signal Thresholds</h4>
+                  <p>Original vs filtered signal and values above U1</p>
                   <div class="portfolio-tags">
                     <span>MATLAB</span>
-                    <span>Signal Processing</span>
-                    <span>DSP</span>
+                    <span>plot / stem</span>
+                    <span>Subplots</span>
                   </div>
                 </div>
               </div>
             </div>
-
-            <!-- LW 3: FFT Frequency Spectrum -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-frequency">
+            <!-- LW 4: Surface on a Polar Grid -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-surface">
               <div class="portfolio-card">
-                <div class="portfolio-img">
-                  <img src="assets/img/portfolio/matlab-lw3-fft.svg" alt="MATLAB LW3: FFT Frequency Spectrum Analysis - Magnitude spectrum showing fundamental frequency at 500 Hz with harmonic components, 1024-point FFT with Hann window" class="img-fluid" width="600" height="400">
+                <div class="portfolio-img matlab-plot">
+                  <img src="assets/img/portfolio/matlab-lw4-surface-polar.png" alt="MATLAB LW4 task 1a: 3D surface of f(x,y) = 1 - 2x^2 - 3y^2 over a polar grid, turbo colour map, viewed from azimuth 38 degrees" class="img-fluid" width="909" height="565">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/matlab-lw3-fft.svg" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/matlab-lw4-surface-polar.png" class="glightbox portfolio-lightbox" aria-label="Enlarge graph"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>LW 3: FFT Frequency Spectrum</h4>
-                  <p>Frequency-Domain Analysis</p>
+                  <h4>LW 4: Surface on a Polar Grid</h4>
+                  <p>f(x,y) = 1 - 2x&#178; - 3y&#178;</p>
                   <div class="portfolio-tags">
                     <span>MATLAB</span>
-                    <span>FFT</span>
-                    <span>Spectrum Analysis</span>
+                    <span>surf</span>
+                    <span>meshgrid</span>
                   </div>
                 </div>
               </div>
             </div>
-
-            <!-- LW 4: Digital Filter Design -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-filter">
+            <!-- LW 4: Surface on a Rectangular Grid -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-surface">
               <div class="portfolio-card">
-                <div class="portfolio-img">
-                  <img src="assets/img/portfolio/matlab-lw4-filter.svg" alt="MATLAB LW4: Digital Filter Design - Frequency response of 64th-order FIR lowpass filter designed with Kaiser window (β=8), showing passband (0-200 Hz), transition band (200-300 Hz), and stopband (300-500 Hz) with 60 dB attenuation" class="img-fluid" width="600" height="400">
+                <div class="portfolio-img matlab-plot">
+                  <img src="assets/img/portfolio/matlab-lw4-surface-grid.png" alt="MATLAB LW4 task 1b: 3D surface of f(x,y) = sin(|x+y|/20) * exp(-|x+y|) over a rectangular grid from -2 to 2, cool colour map, viewed from azimuth 60 degrees" class="img-fluid" width="1032" height="695">
                   <div class="portfolio-overlay">
-                    <a href="assets/img/portfolio/matlab-lw4-filter.svg" class="glightbox portfolio-lightbox"><i class="bi bi-plus"></i></a>
-                    <a href="#" class="portfolio-details-link"><i class="bi bi-link"></i></a>
+                    <a href="assets/img/portfolio/matlab-lw4-surface-grid.png" class="glightbox portfolio-lightbox" aria-label="Enlarge graph"><i class="bi bi-plus"></i></a>
                   </div>
                 </div>
                 <div class="portfolio-info">
-                  <h4>LW 4: Digital Filter Design</h4>
-                  <p>FIR Lowpass Filter Implementation</p>
+                  <h4>LW 4: Surface on a Rectangular Grid</h4>
+                  <p>f(x,y) = sin(|x+y|/20) &#183; e<sup>-|x+y|</sup></p>
                   <div class="portfolio-tags">
                     <span>MATLAB</span>
-                    <span>Filter Design</span>
-                    <span>FIR</span>
+                    <span>surf</span>
+                    <span>Colormaps</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- LW 4: Shading Comparison -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-surface">
+              <div class="portfolio-card">
+                <div class="portfolio-img matlab-plot">
+                  <img src="assets/img/portfolio/matlab-lw4-shading.png" alt="MATLAB LW4 complementary task: the surface z = 1 - (x^2 + y^2) drawn three times to compare faceted, flat and interpolated shading" class="img-fluid" width="989" height="697">
+                  <div class="portfolio-overlay">
+                    <a href="assets/img/portfolio/matlab-lw4-shading.png" class="glightbox portfolio-lightbox" aria-label="Enlarge graph"><i class="bi bi-plus"></i></a>
+                  </div>
+                </div>
+                <div class="portfolio-info">
+                  <h4>LW 4: Shading Comparison</h4>
+                  <p>Faceted vs flat vs interpolated shading</p>
+                  <div class="portfolio-tags">
+                    <span>MATLAB</span>
+                    <span>shading</span>
+                    <span>Subplots</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <!-- Additional Project: Real-time Signal Monitoring Dashboard -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-signal">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-projects">
               <div class="portfolio-card">
                 <div class="portfolio-img">
                   <img src="assets/img/portfolio/project-signal-dashboard.svg" alt="Real-time Signal Monitoring Dashboard - Web-based visualization tool for streaming sensor data with WebSocket integration" class="img-fluid" width="600" height="400">
@@ -181,7 +196,7 @@
             </div>
 
             <!-- Additional Project: Audio Processing Pipeline -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-frequency">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-projects">
               <div class="portfolio-card">
                 <div class="portfolio-img">
                   <img src="assets/img/portfolio/project-audio-pipeline.svg" alt="Audio Processing Pipeline - End-to-end audio feature extraction and classification system using MFCC and neural networks" class="img-fluid" width="600" height="400">
@@ -203,7 +218,7 @@
             </div>
 
             <!-- Additional Project: Adaptive Noise Cancellation -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-filter">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-projects">
               <div class="portfolio-card">
                 <div class="portfolio-img">
                   <img src="assets/img/portfolio/project-noise-cancellation.svg" alt="Adaptive Noise Cancellation System - LMS-based adaptive filter implementation for real-time noise reduction in audio signals" class="img-fluid" width="600" height="400">
